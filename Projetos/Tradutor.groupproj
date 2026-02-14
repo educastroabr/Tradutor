@@ -1,0 +1,36 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{CC368F26-03DD-40EC-886F-E9E590013FDF}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="ExemploTradutor.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="ExemploTradutor">
+        <MSBuild Projects="ExemploTradutor.dproj"/>
+    </Target>
+    <Target Name="ExemploTradutor:Clean">
+        <MSBuild Projects="ExemploTradutor.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ExemploTradutor:Make">
+        <MSBuild Projects="ExemploTradutor.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="ExemploTradutor"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="ExemploTradutor:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="ExemploTradutor:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
